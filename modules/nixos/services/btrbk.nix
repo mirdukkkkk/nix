@@ -34,11 +34,10 @@ in
 
         # Mount points instead of a volume section, so the btrfs top level
         # never has to be mounted. Snapshots are named after the last path
-        # component: persist.<timestamp>, minecraft.<timestamp>.
+        # component: persist.<timestamp>.
         snapshot_dir = snapshots;
         subvolume = {
           "/persist" = { };
-          "/var/lib/minecraft" = { };
         };
       };
     };
