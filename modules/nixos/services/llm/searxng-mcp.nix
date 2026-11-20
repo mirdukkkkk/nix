@@ -2,7 +2,7 @@
 {
   # Add http://127.0.0.1:8889/mcp in the llama.cpp web UI (Settings -> MCP).
   systemd.services.searxng-mcp = {
-    description = "MCP bridge exposing SearXNG as a web_search tool";
+    description = "MCP bridge: SearXNG search, page reading, drug-info wikis";
     partOf = [ "llama-cpp.service" ];
     wants = [ "searx.service" ];
     after = [ "searx.service" ];
@@ -29,9 +29,12 @@
       ProtectKernelTunables = true;
       ProtectKernelModules = true;
       ProtectControlGroups = true;
+      # AF_UNIX for name lookups through nscd: the wiki tools reach the
+      # internet directly, not only the local SearXNG.
       RestrictAddressFamilies = [
         "AF_INET"
         "AF_INET6"
+        "AF_UNIX"
       ];
       SystemCallFilter = [ "@system-service" ];
     };
