@@ -7,11 +7,11 @@
 }:
 let
   pname = "creality-print";
-  version = "7.3.0.6157";
+  version = "7.3.1.6378";
 
   src = fetchurl {
     url = "https://github.com/CrealityOfficial/CrealityPrint/releases/download/v${lib.versions.pad 3 version}/CrealityPrint-V${version}-x86_64-Release.AppImage";
-    hash = "sha256-Vd7bQ5KLeS4xHTIjvIByQC2E7UVswFI54CehApfImVU=";
+    hash = "sha256-+Mjb8YprDVh4lhskSQ/CCVju/i8D9qifUky5sh5VoQc=";
   };
 
   appimageContents = appimageTools.extractType2 { inherit pname version src; };
