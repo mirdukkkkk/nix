@@ -2,7 +2,15 @@
 {
   services = {
     desktopManager.plasma6.enable = true;
-    displayManager.plasma-login-manager.enable = true;
+    displayManager = {
+      plasma-login-manager.enable = true;
+      # The disk is unlocked with the FIDO key at boot, so a second login
+      # prompt adds nothing.
+      autoLogin = {
+        enable = true;
+        user = "mirdukkkkk";
+      };
+    };
 
     # Plasma turns on the Orca screen reader, and both Orca and the generic
     # graphical-desktop module turn on speech-dispatcher, which brings
