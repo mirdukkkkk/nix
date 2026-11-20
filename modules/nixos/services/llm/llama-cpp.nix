@@ -8,7 +8,9 @@
     port = 8080;
     # Kept outside the nix store and the HF cache; /persist survives the
     # tmpfs root, and the file must be world-readable for the DynamicUser.
-    model = "/persist/llm/models/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf";
+    # Previous model: Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf
+    # (sampling for it: --top-k 20 --presence-penalty 1.5).
+    model = "/persist/llm/models/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf";
     extraFlags = [
       # Attention + shared weights on the GPU, MoE experts on the CPU.
       "-ngl"
@@ -20,11 +22,11 @@
       # Single slot so the whole context belongs to one chat.
       "-np"
       "1"
-      # Measured on the RX 570 (4 GiB): up to 65536 generation runs at ~14.5
-      # t/s; from ~98304 VRAM overflows and it drops to ~10.5 t/s, prompt
-      # processing halves.
+      # Measured with Qwen3.6-35B-A3B on the RX 570 (4 GiB): up to 65536
+      # generation runs at ~14.5 t/s; from ~98304 VRAM overflows and it drops
+      # to ~10.5 t/s. Gemma 4 not measured yet, so start lower.
       "-c"
-      "65536"
+      "32768"
       "-ctk"
       "q8_0"
       "-ctv"
@@ -32,6 +34,11 @@
       "-fa"
       "on"
       "--jinja"
+      # Vision projector, kept in RAM so it doesn't take VRAM from the model;
+      # images encode slower, text generation speed is unaffected.
+      "--mmproj"
+      "/persist/llm/models/mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf"
+      "--no-mmproj-offload"
       # Lets the web UI reach the local SearXNG MCP bridge without CORS.
       "--ui-mcp-proxy"
       # Required once it listens on the LAN: without it /cors-proxy (from
@@ -39,17 +46,15 @@
       "--api-key-file"
       "/run/credentials/llama-cpp.service/api-key"
 
-      # Sampling recommended for this model.
+      # Sampling recommended for Gemma 4 (from the model card).
       "--temp"
       "1.0"
       "--top-p"
       "0.95"
       "--top-k"
-      "20"
+      "64"
       "--min-p"
       "0"
-      "--presence-penalty"
-      "1.5"
     ];
   };
 
