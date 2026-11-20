@@ -1,0 +1,15 @@
+--- a/hacker-terminal/hooks/register.tsx
++++ b/hacker-terminal/hooks/register.tsx
+@@ -96,6 +96,12 @@
+     const settings = await $.settings.read()
+     isReduced = settings.prefersReducedMotion === true
+     const isLight = String(settings.theme ?? '').startsWith('light')
++    // Only while the Hacker theme itself is picked, like theme-pack does;
++    // otherwise the rain and banner draw over every other dark theme.
++    if (settings.theme !== 'custom:hacker-terminal:hacker') {
++      rain = undefined
++      return below
++    }
+ 
+     const columns = Math.min(512, Math.max(1, e.props.bodyColumns))
+     const isWide = columns >= BANNER[0]!.length
