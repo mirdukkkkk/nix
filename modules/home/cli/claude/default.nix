@@ -102,7 +102,7 @@ in
 
     settings = {
       model = "opus";
-      theme = "custom:theme-pack:sakura";
+      theme = "dark";
       tui = "fullscreen";
       effortLevel = "high";
       includeCoAuthoredBy = false;
