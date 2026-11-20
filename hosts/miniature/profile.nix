@@ -32,6 +32,5 @@
     system.fish.enable = true;
 
     services.docker.enable = true;
-    services.minecraft.enable = true;
   };
 }
