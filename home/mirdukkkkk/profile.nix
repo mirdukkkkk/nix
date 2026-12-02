@@ -9,7 +9,8 @@
     ../../modules/home/shell/zoxide.nix
 
     # cli
-    ../../modules/home/cli/claude
+    # ../../modules/home/cli/claude - fuck you, anthropic!
+    ../../modules/home/cli/opencode
     ../../modules/home/cli/fetch.nix
     ../../modules/home/cli/git.nix
     ../../modules/home/cli/monitoring.nix
