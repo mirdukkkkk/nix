@@ -26,7 +26,7 @@
       # generation runs at ~14.5 t/s; from ~98304 VRAM overflows and it drops
       # to ~10.5 t/s. Gemma 4 not measured yet, so start lower.
       "-c"
-      "32768"
+      "65536"
       "-ctk"
       "q8_0"
       "-ctv"
