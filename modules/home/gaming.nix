@@ -2,7 +2,6 @@
   config,
   lib,
   osConfig ? { },
-  pkgs,
   ...
 }:
 let
@@ -17,8 +16,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = with pkgs; [ protonup-qt ];
-
     programs.mangohud = {
       enable = true;
       settings = {
