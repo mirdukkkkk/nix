@@ -6,7 +6,7 @@
     };
     overlays = [
       (import ../../../packages)
-      inputs.claude-code.overlays.default
+      inputs.llm-agents.overlays.shared-nixpkgs
       (final: prev: {
         unstable = import inputs.nixpkgs-unstable {
           system = prev.stdenv.hostPlatform.system;

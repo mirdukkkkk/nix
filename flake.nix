@@ -21,11 +21,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # programs
-    claude-code = {
-      url = "github:sadjow/claude-code-nix?ref=v2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # llm agents
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     # firefox
     betterfox = {
