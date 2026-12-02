@@ -47,5 +47,7 @@
   my = {
     cli.nix.flake = "/home/mirdukkkkk/.dotfiles";
     identity.email = "karmulav@gmail.com";
+
+    gaming.enable = true;
   };
 }

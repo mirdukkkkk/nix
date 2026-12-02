@@ -4,8 +4,8 @@
     steam = {
       enable = true;
       remotePlay.openFirewall = true;
-      extraCompatPackages = with pkgs.unstable; [
-        proton-ge-bin
+      extraCompatPackages = with pkgs; [
+        unstable.proton-ge-bin
       ];
     };
     gamemode = {
@@ -17,6 +17,7 @@
   boot.kernelModules = [ "ntsync" ];
 
   environment.systemPackages = with pkgs; [
+    heroic
     (prismlauncher.override {
       additionalPrograms = with pkgs; [ ffmpeg ];
       additionalLibs = with pkgs; [
