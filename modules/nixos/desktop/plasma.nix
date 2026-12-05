@@ -19,17 +19,22 @@
     speechd.enable = false;
   };
 
+  # 26.11's Plasma module enables KDE PIM by default (mkDefault true), which
+  # drags in Akonadi, KMail, Kontact and friends. None of it is used here.
+  programs.kde-pim.enable = false;
+
+  # Only the `optionalPackages` list is excludable (plasma6.nix); core Plasma
+  # bits (kwin, plasma-desktop, systemsettings, kinfocenter, ...) are not.
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     aurorae
-    flatpak-kcm
     konsole
-    kwin-x11
     elisa
     okular
     khelpcenter
     krdp
-    kinfocenter
-    kdepim-runtime
+    union
+    plasma-keyboard
+    qtvirtualkeyboard
   ];
 
   environment.systemPackages = with pkgs.kdePackages; [

@@ -4,10 +4,14 @@
   # --performance turns off core compaction: packing tasks onto fewer cores
   # only saves power on hybrid/laptop CPUs, while on this homogeneous
   # desktop Ryzen (one CCD, 8 equal cores) it just adds wake-up latency when load spikes.
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
-    extraArgs = [ "--performance" ];
+    config = {
+      default_sched = "scx_lavd";
+      # Reproduce the old `services.scx.extraArgs = [ "--performance" ]`:
+      # Auto mode is the default, so give scx_lavd those flags there.
+      scheds.scx_lavd.auto_mode = [ "--performance" ];
+    };
   };
 
   boot.kernel.sysctl = {

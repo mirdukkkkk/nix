@@ -16,7 +16,6 @@
         "sd_mod"
       ];
       kernelModules = [ ];
-      systemd.enable = true;
 
       # btrfs keeps its own UUID inside, so filesystems.nix still mounts it by-uuid
       luks.devices.cryptroot = {

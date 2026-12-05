@@ -7,14 +7,14 @@
 }:
 let
   pname = "creality-print";
-  version = "7.3.1.6378";
+  version = "7.3.3.6465";
 
   src = fetchurl {
     url = "https://github.com/CrealityOfficial/CrealityPrint/releases/download/v${lib.versions.pad 3 version}/CrealityPrint-V${version}-x86_64-Release.AppImage";
-    hash = "sha256-+Mjb8YprDVh4lhskSQ/CCVju/i8D9qifUky5sh5VoQc=";
+    hash = "sha256-JHl9gKnWhkLJ7c3dr+p6O61gKTdXYwzXlwy+yOIy3zU=";
   };
 
-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+  appimageContents = appimageTools.extract { inherit pname version src; };
 
   # the binary wants Debian's libbz2.so.1.0; nixpkgs bzip2 only has the soname
   # libbz2.so.1, so the .so.1.0 symlink never makes it into ld.so.cache
