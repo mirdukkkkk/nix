@@ -17,13 +17,15 @@ in
 {
   programs.opencode = {
     enable = true;
+    package = pkgs.llm-agents.opencode;
+
+    cli.tabs.mode = "off";
 
     settings = {
-      # Migrated from Claude Code's `model = "opus"`.
-      model = "openrouter/deepseek/deepseek-v4.1-flash";
+      model = "openai/gpt-6.2-sol";
 
       # Cheap model for titles and summaries.
-      small_model = "openrouter/qwen/qwen3.7-flash";
+      small_model = "openai/gpt-6.2-terra";
 
       username = "mirdukkkkk";
 

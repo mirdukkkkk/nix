@@ -10,6 +10,7 @@
 
     # cli
     # ../../modules/home/cli/claude - fuck you, anthropic!
+    ../../modules/home/cli
     ../../modules/home/cli/opencode
     ../../modules/home/cli/fetch.nix
     ../../modules/home/cli/git.nix
