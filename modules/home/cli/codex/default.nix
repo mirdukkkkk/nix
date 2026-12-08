@@ -7,6 +7,18 @@
 let
   codex = pkgs.llm-agents.codex;
 
+  codexExtension =
+    pkgs.nix-vscode-extensions.vscode-marketplace-release.openai.chatgpt.overrideAttrs
+      (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.autoPatchelfHook ];
+        preFixup = lib.concatLines [
+          (old.preFixup or "")
+          ''
+            addAutoPatchelfSearchPath "$out/$installPrefix/bin/linux-x86_64/codex-resources/voice/lib"
+          ''
+        ];
+      });
+
   # Shells started before activation may not have Home Manager's CODEX_HOME.
   codexWithXdgHome = pkgs.symlinkJoin {
     name = "codex-xdg-${codex.version}";
@@ -45,6 +57,10 @@ let
   };
 in
 {
+  programs.vscode.profiles.default = {
+    extensions = [ codexExtension ];
+  };
+
   programs.codex = {
     enable = true;
     package = if config.home.preferXdgDirectories then codexWithXdgHome else codex;

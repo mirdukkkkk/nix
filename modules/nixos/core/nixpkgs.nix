@@ -7,6 +7,7 @@
     overlays = [
       (import ../../../packages)
       inputs.llm-agents.overlays.shared-nixpkgs
+      inputs.nix-vscode-extensions.overlays.default
       (final: prev: {
         unstable = import inputs.nixpkgs-unstable {
           system = prev.stdenv.hostPlatform.system;
