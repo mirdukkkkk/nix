@@ -57,6 +57,11 @@ let
   };
 in
 {
+  # Share the CLI's Codex home with apps launched from the graphical session.
+  systemd.user.sessionVariables = lib.mkIf config.home.preferXdgDirectories {
+    inherit (config.home.sessionVariables) CODEX_HOME;
+  };
+
   programs.vscode.profiles.default = {
     extensions = [ codexExtension ];
   };
